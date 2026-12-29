@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IPETIVINATOR : télécharger pour Android TV, Android et Windows</title>
+    <meta
+      name="description"
+      content="Lecteur IPTV pour Android TV, Android et PC Windows. Chaînes, films, séries et programme TV réunis dans un seul catalogue, gratuit, sans publicité et sans collecte de données." />
+    <link rel="icon" href="icone.png" />
+    <style>
+      :root {
+        --fond: #ffffff;
+        --panneau: #f6f4fb;
+        --carte: #ffffff;
+        --eleve: #ede9f8;
+        --texte: #161321;
+        --discret: #5c5570;
+        --marque: #7c3aed;
+        --accent: #6d28d9;
+        --accent-texte: #ffffff;
+        --succes: #059669;
+        --bordure: #e3ddf0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fond: #0d0c13;
+          --panneau: #171521;
+          --carte: #1f1c2d;
+          --eleve: #282538;
+          --texte: #f5f3fa;
+          --discret: #a49fb8;
+          --marque: #7c3aed;
+          --accent: #a78bfa;
+          --accent-texte: #ffffff;
+          --succes: #34d399;
+          --bordure: rgba(255, 255, 255, 0.11);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--fond);
+        color: var(--texte);
+        font:
+          16.5px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 52rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.15rem 4rem;
+      }
+      header {
+        display: flex;
+        gap: 1.1rem;
+        align-items: center;
+      }
+      header img {
+        width: 76px;
+        height: 76px;
+        border-radius: 18px;
+        flex-shrink: 0;
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin: 0;
+        letter-spacing: 0.02em;
+      }
+      .accroche {
+        color: var(--discret);
+        margin: 0.3rem 0 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 2.4rem 0 0.65rem;
+      }
+      h3 {
+        font-size: 1.05rem;
+        margin: 0 0 0.35rem;
+      }
+      .grille-telechargement {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+        gap: 1rem;
+        margin-top: 1.75rem;
+      }
+      .carte-plateforme {
+        padding: 1.3rem;
+        background: var(--panneau);
+        border: 1px solid var(--bordure);
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.9rem;
+      }
+      .bouton {
+        display: inline-block;
+        padding: 0.75rem 1.25rem;
+        border-radius: 11px;
+        background: var(--marque);
+        color: var(--accent-texte);
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+      }
+      .bouton:hover {
+        filter: brightness(1.08);
+      }
+      .bouton-secondaire {
+        display: inline-block;
+        padding: 0.45rem 0.85rem;
+        border-radius: 9px;
+        background: var(--eleve);
+        color: var(--texte);
+        border: 1px solid var(--bordure);
+        font-size: 0.92rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .bouton-secondaire:hover {
+        border-color: var(--accent);
+      }
+      .details {
+        color: var(--discret);
+        font-size: 0.93rem;
+        margin: 0;
+      }
+      .resume-derniere {
+        margin-top: 0.85rem;
+        color: var(--discret);
+        font-size: 0.93rem;
+      }
+      .liste-versions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin-top: 0.85rem;
+      }
+      .carte-version {
+        padding: 1.1rem 1.2rem;
+        background: var(--panneau);
+        border: 1px solid var(--bordure);
+        border-radius: 14px;
+      }
+      .entete-version {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .titre-version {
+        font-weight: 650;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+      .pastille {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.12rem 0.5rem;
+        border-radius: 6px;
+        background: rgba(52, 211, 153, 0.14);
+        color: var(--succes);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+      }
+      .date-version {
+        color: var(--discret);
+        font-size: 0.9rem;
+      }
+      .fichiers-version {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: 0.75rem;
+      }
+      .notes-version {
+        margin: 0.75rem 0 0;
+        color: var(--discret);
+        font-size: 0.92rem;
+        white-space: pre-line;
+      }
+      ul,
+      ol {
+        padding-left: 1.25rem;
+      }
+      li {
+        margin: 0.35rem 0;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.88em;
+        background: var(--panneau);
+        padding: 0.12rem 0.38rem;
+        border-radius: 6px;
+        border: 1px solid var(--bordure);
+        overflow-wrap: anywhere;
+      }
+      .bloc-code {
+        display: block;
+        padding: 0.7rem 0.9rem;
+        margin: 0.5rem 0;
+      }
+      footer {
+        margin-top: 3rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--bordure);
+        color: var(--discret);
+        font-size: 0.93rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icone.png" alt="Logo IPETIVINATOR" width="76" height="76" />
+        <div>
+          <h1>IPETIVINATOR</h1>
+          <p class="accroche">
+            Lecteur IPTV pour Android TV, Android et PC Windows. Gratuit, sans compte et sans
+            publicité.
+          </p>
+        </div>
+      </header>
+
+      <section aria-label="Télécharger la dernière version">
+        <div class="grille-telechargement">
+          <div class="carte-plateforme">
+            <div>
+              <h3>Android et Android TV</h3>
+              <p class="details">
+                Téléphone, tablette, boîtier ou téléviseur sous Android 7.0 ou plus récent. Son
+                Dolby et DTS inclus.
+              </p>
+            </div>
+            <div>
+              <a
+                class="bouton"
+                id="lien-apk"
+                href="https://github.com/OLuai/ipetivinator-app/releases/latest/download/ipetivinator.apk"
+                >Télécharger l'APK</a
+              >
+              <p class="details" id="details-apk" style="margin-top: 0.6rem">
+                Dernière version Android signée (<code>ipetivinator.apk</code>).
+              </p>
+            </div>
+          </div>
+
+          <div class="carte-plateforme">
+            <div>
+              <h3>PC Windows</h3>
+              <p class="details">
+                Windows 10 ou 11 (64 bits). Installateur autonome avec le moteur vidéo mpv embarqué.
+              </p>
+            </div>
+            <div>
+              <a
+                class="bouton"
+                id="lien-msi"
+                href="https://github.com/OLuai/ipetivinator-app/releases/latest/download/ipetivinator.msi"
+                >Télécharger l'installateur MSI</a
+              >
+              <p class="details" id="details-msi" style="margin-top: 0.6rem">
+                Dernière version Windows (<code>ipetivinator.msi</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="resume-derniere" id="resume-derniere">
+          L'application ne fournit aucune chaîne ni aucun abonnement : chacun ajoute ses propres
+          comptes (Xtream, playlist M3U ou portail MAC).
+        </p>
+      </section>
+
+      <h2 id="versions">Toutes les versions</h2>
+      <div id="liste-versions" class="liste-versions">
+        <p class="details">
+          Retrouvez chaque version publiée, ses installateurs et ses empreintes SHA-256 sur
+          <a href="https://github.com/OLuai/ipetivinator-app/releases">la page GitHub des versions</a>.
+        </p>
+      </div>
+
+      <h2>Ce que fait IPETIVINATOR</h2>
+      <ul>
+        <li>
+          Réunit les chaînes, les films, les séries et le programme TV de tous vos comptes (Xtream,
+          playlist M3U ou portail MAC) dans un seul catalogue conservé sur l'appareil, contenus
+          français et francophones d'abord.
+        </li>
+        <li>
+          Range les chaînes par pays, puis par groupe du fournisseur, avec un filtre par thème et
+          une recherche instantanée dans chaque rubrique.
+        </li>
+        <li>
+          S'utilise entièrement à la télécommande sur Android TV (qualités en haut, chaînes récentes
+          en bas, guide à gauche, programme à venir à droite), au doigt sur téléphone avec fenêtre
+          flottante, et à la souris ou au clavier sur PC.
+        </li>
+        <li>
+          Relance automatiquement un flux coupé ou une image figée, puis bascule sur la qualité
+          suivante si nécessaire, en fermant toujours la connexion précédente pour respecter les
+          abonnements limités à un écran.
+        </li>
+        <li>
+          Applique le serveur DNS choisi (y compris DNS chiffré) à tout le trafic, y compris à la
+          vidéo sur PC, sans jamais revenir en silence sur le DNS du fournisseur d'accès.
+        </li>
+      </ul>
+
+      <h2>Installer sur Android ou Android TV</h2>
+      <ol>
+        <li>Téléchargez le fichier <code>ipetivinator.apk</code> avec le bouton ci-dessus.</li>
+        <li>
+          Ouvrez le fichier téléchargé depuis les notifications, votre gestionnaire de fichiers ou
+          une clé USB sur votre téléviseur.
+        </li>
+        <li>
+          Si Android le demande, autorisez l'application utilisée à installer des applications
+          inconnues, puis lancez l'installation.
+        </li>
+      </ol>
+      <p class="details">
+        IPETIVINATOR ne demande aucune permission sensible : uniquement l'accès réseau
+        (<code>INTERNET</code>) pour contacter vos propres serveurs IPTV et le DNS choisi.
+      </p>
+
+      <h2>Installer sur PC Windows</h2>
+      <ol>
+        <li>Téléchargez <code>ipetivinator.msi</code> avec le bouton ci-dessus et ouvrez-le.</li>
+        <li>
+          Si Windows SmartScreen affiche un écran d'information pour une nouvelle version, cliquez
+          sur « Informations complémentaires » puis « Exécuter quand même » après avoir vérifié
+          l'empreinte SHA-256 ci-dessous.
+        </li>
+        <li>
+          L'installation se fait dans votre session utilisateur, sans droits administrateur, et
+          ajoute le raccourci IPETIVINATOR au menu Démarrer.
+        </li>
+      </ol>
+
+      <h2>Mettre à jour</h2>
+      <p>
+        Pour passer à une version plus récente, téléchargez le nouvel APK ou le nouvel installateur
+        MSI et installez-le directement par-dessus la version existante : vos comptes, votre
+        catalogue et vos réglages de groupes sont conservés.
+      </p>
+
+      <h2>Vérifier l'authenticité des fichiers</h2>
+      <p>
+        Chaque version publie un fichier <code>SHA256SUMS.txt</code> contenant l'empreinte SHA-256
+        exacte de l'APK et du MSI. Tous les APK officiels sont signés avec la même clé cryptographique
+        dont l'empreinte SHA-256 publique est :
+      </p>
+      <code class="bloc-code"
+        >46:7D:7D:BF:5B:5E:91:93:C6:53:FE:5B:32:66:C2:DC:14:AA:81:94:59:26:77:31:CF:8F:80:C1:C6:AD:EB:BC</code
+      >
+
+      <footer>
+        <a href="confidentialite/index.html">Politique de confidentialité</a> ·
+        <a href="https://github.com/OLuai/ipetivinator-app/releases">Historique sur GitHub</a> ·
+        IPETIVINATOR ne collecte aucune donnée personnelle.
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        const DEPOT = 'OLuai/ipetivinator-app';
+        const formaterOctets = (octets) => `${(octets / 1048576).toFixed(1).replace('.', ',')} Mo`;
+        const formaterDate = (iso) =>
+          new Date(iso).toLocaleDateString('fr-FR', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          });
+
+        const libelleFichier = (nom) => {
+          if (nom.endsWith('.apk')) return 'Android / Android TV (.apk)';
+          if (nom.endsWith('.msi')) return 'Windows 64 bits (.msi)';
+          if (nom === 'SHA256SUMS.txt') return 'Empreintes SHA-256';
+          return nom;
+        };
+
+        fetch(`https://api.github.com/repos/${DEPOT}/releases?per_page=30`)
+          .then((reponse) => (reponse.ok ? reponse.json() : Promise.reject()))
+          .then((versions) => {
+            const publiees = Array.isArray(versions)
+              ? versions.filter((v) => !v.draft)
+              : [];
+            if (publiees.length === 0) return;
+
+            const derniere = publiees[0];
+            const numeroDerniere = derniere.tag_name.replace(/^v/, '');
+            const dateDerniere = formaterDate(derniere.published_at || derniere.created_at);
+            const fichiersDerniere = derniere.assets || [];
+
+            const apk = fichiersDerniere.find((f) => f.name.endsWith('.apk'));
+            if (apk) {
+              document.getElementById('lien-apk').href = apk.browser_download_url;
+              document.getElementById('details-apk').textContent =
+                `Version ${numeroDerniere} · ${dateDerniere} · ${formaterOctets(apk.size)}`;
+            }
+
+            const msi = fichiersDerniere.find((f) => f.name.endsWith('.msi'));
+            if (msi) {
+              document.getElementById('lien-msi').href = msi.browser_download_url;
+              document.getElementById('details-msi').textContent =
+                `Version ${numeroDerniere} · ${dateDerniere} · ${formaterOctets(msi.size)}`;
+            }
+
+            const conteneur = document.getElementById('liste-versions');
+            conteneur.textContent = '';
+
+            publiees.forEach((version, index) => {
+              const carte = document.createElement('article');
+              carte.className = 'carte-version';
+
+              const entete = document.createElement('div');
+              entete.className = 'entete-version';
+
+              const blocTitre = document.createElement('div');
+              blocTitre.className = 'titre-version';
+              const nomVersion = document.createElement('span');
+              nomVersion.textContent =
+                version.name || `Version ${version.tag_name.replace(/^v/, '')}`;
+              blocTitre.appendChild(nomVersion);
+
+              if (index === 0 && !version.prerelease) {
+                const pastille = document.createElement('span');
+                pastille.className = 'pastille';
+                pastille.textContent = 'Dernière version';
+                blocTitre.appendChild(pastille);
+              }
+
+              const dateEl = document.createElement('span');
+              dateEl.className = 'date-version';
+              dateEl.textContent = formaterDate(version.published_at || version.created_at);
+
+              entete.appendChild(blocTitre);
+              entete.appendChild(dateEl);
+              carte.appendChild(entete);
+
+              const barreFichiers = document.createElement('div');
+              barreFichiers.className = 'fichiers-version';
+              (version.assets || []).forEach((fichier) => {
+                const lien = document.createElement('a');
+                lien.className = 'bouton-secondaire';
+                lien.href = fichier.browser_download_url;
+                const taille =
+                  fichier.size > 10240 ? ` (${formaterOctets(fichier.size)})` : '';
+                lien.textContent = `${libelleFichier(fichier.name)}${taille}`;
+                barreFichiers.appendChild(lien);
+              });
+
+              const lienGithub = document.createElement('a');
+              lienGithub.className = 'bouton-secondaire';
+              lienGithub.href = version.html_url;
+              lienGithub.textContent = 'Détails et notes sur GitHub';
+              barreFichiers.appendChild(lienGithub);
+              carte.appendChild(barreFichiers);
+
+              if (version.body && version.body.trim().length > 0) {
+                const premiereLigne = version.body
+                  .split(/\r?\n/)
+                  .map((l) => l.trim())
+                  .filter((l) => l.length > 0 && !l.startsWith('#') && !l.startsWith('```'))
+                  .slice(0, 3)
+                  .join('\n');
+                if (premiereLigne) {
+                  const notes = document.createElement('p');
+                  notes.className = 'notes-version';
+                  notes.textContent = premiereLigne;
+                  carte.appendChild(notes);
+                }
+              }
+
+              conteneur.appendChild(carte);
+            });
+          })
+          .catch(() => undefined);
+      })();
+    </script>
+  </body>
+</html>
