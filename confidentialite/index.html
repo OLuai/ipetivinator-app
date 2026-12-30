@@ -82,6 +82,11 @@
         uniquement dans le dossier privé de l'application sur votre appareil (dossier privé Android
         avec sauvegarde distante désactivée, ou <code>%APPDATA%\ipetivinator</code> sur Windows).
       </p>
+      <p>
+        Sur téléphone et sur PC, les films et les épisodes que vous choisissez de télécharger sont
+        enregistrés dans le dossier <code>IPETIVINATOR</code> des vidéos de votre appareil. Les
+        autres applications qui ont accès à vos vidéos peuvent donc les voir et les lire.
+      </p>
 
       <h2>Connexions réseau</h2>
       <p>
@@ -94,7 +99,22 @@
         </li>
         <li>
           le résolveur DNS que vous avez choisi dans les réglages de l'application (DNS du système
-          ou serveur DNS personnalisé, y compris DNS chiffré).
+          ou serveur DNS personnalisé, y compris DNS chiffré) ;
+        </li>
+        <li>
+          la TV que vous choisissez, si vous utilisez la diffusion depuis un téléphone. La vidéo passe
+          de votre téléphone à la TV par votre réseau local. Cette fonction repose sur Google Cast,
+          fourni par les services Google Play, que Google exploite selon ses propres règles de
+          confidentialité ;
+        </li>
+        <li>
+          votre propre compte Google Drive, uniquement si vous activez volontairement la synchronisation
+          dans le menu Réglages. L'application demande alors le droit restreint
+          <code>drive.file</code> (accès limité au seul fichier de configuration
+          <code>IPETIVINATOR/ipetivinator-sync.json</code> créé par l'application) afin de synchroniser
+          vos comptes IPTV, vos règles de classement, vos favoris, vos reprises de lecture et votre
+          réglage DNS entre vos appareils. Les vidéos téléchargées ne sont jamais envoyées sur Google
+          Drive. Aucun serveur tiers ni serveur de l'éditeur ne reçoit ces données.
         </li>
       </ul>
       <p>
@@ -104,17 +124,24 @@
 
       <h2>Permissions</h2>
       <p>
-        Sur Android et Android TV, l'application demande uniquement la permission
-        <code>android.permission.INTERNET</code> indispensable à la lecture des flux. Elle n'accède
+        Sur Android et Android TV, la lecture des flux ne demande que la permission
+        <code>android.permission.INTERNET</code>. Les téléchargements s'appuient aussi sur l'état du
+        réseau, pour attendre le Wi-Fi, sur l'exécution en arrière-plan, et sur les notifications,
+        qui montrent l'avancement et que vous pouvez refuser. Jusqu'à Android 10, ils demandent en
+        plus l'autorisation d'écrire dans le stockage de l'appareil. À partir d'Android 17, la diffusion
+        vers une TV demande l'accès aux appareils à proximité. L'application n'accède
         ni à vos photos, ni à votre appareil photo, ni à votre microphone, ni à vos contacts, ni à
         votre position.
       </p>
 
       <h2>Suppression des données</h2>
       <p>
-        Vous pouvez supprimer un compte IPTV à tout moment depuis la page Comptes de l'application :
-        son catalogue local est aussitôt effacé. Désinstaller l'application supprime l'ensemble de
-        ses données locales.
+        Vous pouvez supprimer un compte IPTV à tout moment depuis le menu Réglages (section Comptes) :
+        son catalogue local est aussitôt effacé. Vous pouvez également déconnecter Google Drive à tout
+        moment depuis Réglages (section Google Drive) et supprimer le dossier <code>IPETIVINATOR</code>
+        depuis votre Drive si vous le souhaitez. Désinstaller l'application supprime l'ensemble de ses
+        données locales, à l'exception des vidéos téléchargées : effacez-les d'abord depuis la page
+        Téléchargements, ou ensuite depuis votre gestionnaire de fichiers.
       </p>
 
       <h2>Contact</h2>
